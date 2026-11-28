@@ -2,7 +2,7 @@
 
 ## 1. Target Information
 * **Room Name:** RootMe
-* **Room URL:** https://tryhackme.com
+* **Room URL:** https://tryhackme.com/room/rrootme
 * **Target IP Address:** `10.48.153.244`
 * **Attacker OS / IP:** Kali Linux (`192.168.140.213` via OpenVPN `tun0`)
 * **Operating System:** Ubuntu Linux (Apache 2.4.41 / OpenSSH 8.2p1)
