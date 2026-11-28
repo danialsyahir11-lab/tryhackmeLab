@@ -7,7 +7,7 @@
 * **Attacker OS / IP:** Kali Linux (`192.168.140.213` via OpenVPN `tun0`)
 * **Operating System:** Ubuntu Linux (Apache 2.4.41 / OpenSSH 8.2p1)
 
----
+
 
 ## 2. Methodology Used
 This penetration test followed the standard **Penetration Testing Execution Standard (PTES)** phases:
@@ -16,7 +16,7 @@ This penetration test followed the standard **Penetration Testing Execution Stan
 3. **Exploitation:** Bypassing file upload extension filtering using an alternative PHP extension (`.php5`) to gain an initial reverse shell (`www-data`).
 4. **Privilege Escalation:** Auditing SUID binaries (`find`) and exploiting a misconfigured root-owned Python binary (`/usr/bin/python2.7`) via GTFOBins to obtain full `root` access.
 
----
+
 
 ## 3. Step-by-Step Walkthrough
 
@@ -29,8 +29,7 @@ nmap -Pn -sC -sV 10.48.153.244
   * `22/tcp` — OpenSSH 8.2p1 Ubuntu
   * `80/tcp` — Apache httpd 2.4.41 (`HackIT - Home`)
 
-![Nmap Scan Results](screenshots/01_nmap.png)
-
+<img width="866" height="440" alt="01_nmap" src="https://github.com/user-attachments/assets/4e70db1b-fc2d-4a60-8916-4503daf3340d" />
 ---
 
 ### Phase 2: Web Directory Enumeration
@@ -42,8 +41,7 @@ gobuster dir -u http://10.48.153.244 -w /usr/share/wordlists/dirb/common.txt
   * `/panel/` (Status: 301) — File upload form
   * `/uploads/` (Status: 301) — Directory storing uploaded files
 
-![Gobuster Enumeration](screenshots/02_gobuster.png)
-
+<img width="849" height="806" alt="02_gobuster" src="https://github.com/user-attachments/assets/358bea84-83a3-49b3-b300-4ec6eddbe69c" />
 ---
 
 ### Phase 3: Exploitation (File Upload Bypass & Initial Access)
@@ -58,7 +56,7 @@ gobuster dir -u http://10.48.153.244 -w /usr/share/wordlists/dirb/common.txt
    ```
 3. Uploaded `shell.php5` via `http://10.48.153` and triggered it by visiting `http://10.48.153`.
 
-![File Upload Confirmation](screenshots/03_upload.png)
+<img width="919" height="714" alt="03_upload" src="https://github.com/user-attachments/assets/8b157885-eba1-4979-bc99-05fa94cca3c0" />
 
 4. Once connected as `www-data`, located and read `user.txt`:
    ```bash
@@ -66,7 +64,7 @@ gobuster dir -u http://10.48.153.244 -w /usr/share/wordlists/dirb/common.txt
    cat /var/www/user.txt
    ```
 
-![Reverse Shell and User Flag](screenshots/04_user_flag.png)
+<img width="948" height="273" alt="04_user_flag" src="https://github.com/user-attachments/assets/c93e3871-e83a-4514-a5ba-fa0b361c828c" />
 
 ---
 
@@ -77,7 +75,7 @@ gobuster dir -u http://10.48.153.244 -w /usr/share/wordlists/dirb/common.txt
    ```
    * **Finding:** `/usr/bin/python2.7` has the SUID bit enabled.
 
-![SUID Enumeration](screenshots/05_suid.png)
+<img width="789" height="811" alt="05_suid" src="https://github.com/user-attachments/assets/63f9be59-0aae-4ff0-a00d-0b00c282bda4" />
 
 2. Spawned a privileged root shell using Python's `os.execl` with the `-p` flag (GTFOBins) and read `root.txt`:
    ```bash
@@ -86,7 +84,7 @@ gobuster dir -u http://10.48.153.244 -w /usr/share/wordlists/dirb/common.txt
    cat /root/root.txt
    ```
 
-![Root Escalation and Root Flag](screenshots/06_root_flag.png)
+<img width="293" height="77" alt="06_root_flag" src="https://github.com/user-attachments/assets/8bd7354a-505d-4ab2-844b-7dcc8afc7340" />
 
 ---
 
